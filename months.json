@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-06",
+  "updated": "2026-11-09",
   "months": [
     {
       "period": "2026-07",
@@ -21,6 +21,13 @@
       "html": "months/2026-09/report.html",
       "notionUrl": "https://app.notion.com/p/3f0231dbcd7081459b37fab0c0beb261",
       "publishedAt": "2026-10-06"
+    },
+    {
+      "period": "2026-10",
+      "label": "Oct 2026",
+      "html": "months/2026-10/report.html",
+      "notionUrl": "https://app.notion.com/p/410231dbcd708155b2a3fd21cdbaf119",
+      "publishedAt": "2026-11-09"
     }
   ]
 }

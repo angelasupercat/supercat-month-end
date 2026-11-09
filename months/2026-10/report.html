@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>October 2026 Month-End — SuperCat FP&amp;A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>/* SuperCat FP&A report design system (aligned with HPMKT / CEO system) */
+:root {
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --panel: #F5F4F1;
+  --border: #E8E5DE;
+  --border-light: #F0EDE6;
+  --text: #2C2925;
+  --text-secondary: #6B6660;
+  --text-muted: #9B958C;
+  --accent: #C47A4A;
+  --accent-deep: #89523B;
+  --accent-glow: rgba(196, 122, 74, 0.08);
+  --accent-border: rgba(196, 122, 74, 0.2);
+  --ok: #4A8C5C;
+  --ok-bg: #EDF7F0;
+  --ok-border: rgba(74, 140, 92, 0.2);
+  --warn: #B8863A;
+  --warn-bg: #FDF6EC;
+  --warn-border: rgba(184, 134, 58, 0.2);
+  --danger: #C0524A;
+  --danger-bg: #FDF0EF;
+  --danger-border: rgba(192, 82, 74, 0.2);
+  --info: #4A7A8C;
+  --info-bg: #EDF4F7;
+  --info-border: rgba(74, 122, 140, 0.2);
+  --fd: 'DM Sans', system-ui, sans-serif;
+  --fm: 'IBM Plex Mono', ui-monospace, monospace;
+  --r: 10px;
+  --nav-w: 220px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font: 400 14px/1.65 var(--fd);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+.layout {
+  display: grid;
+  grid-template-columns: var(--nav-w) 1fr;
+  min-height: 100vh;
+}
+.nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+}
+.nav-brand {
+  font: 500 10px/1 var(--fm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.nav-title {
+  font: 700 15px/1.25 var(--fd);
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+.nav a {
+  display: block;
+  padding: 8px 10px;
+  margin: 2px 0;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.12s, color 0.12s;
+}
+.nav a:hover, .nav a.active {
+  background: var(--accent-glow);
+  color: var(--accent-deep);
+}
+.main { padding: 0 40px 64px; max-width: 960px; }
+.header {
+  padding: 40px 0 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  position: relative;
+}
+.header h1 {
+  font: 700 32px/1.15 var(--fd);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.header .lede {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 640px;
+  line-height: 1.6;
+}
+.header .meta {
+  margin-top: 12px;
+  font: 400 11px/1 var(--fm);
+  color: var(--text-muted);
+}
+.header .accent-bar {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 72px;
+  height: 2px;
+  background: var(--accent);
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+.kpi.danger { border-color: var(--danger-border); background: linear-gradient(180deg, var(--danger-bg) 0%, var(--surface) 100%); }
+.kpi.warn { border-color: var(--warn-border); }
+.kpi.ok { border-color: var(--ok-border); }
+.kpi.accent { border-color: var(--accent-border); }
+.kpi-label {
+  font: 500 9px/1 var(--fm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.kpi-value {
+  font: 700 28px/1.1 var(--fd);
+  color: var(--text);
+}
+.kpi-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.kpi-note.danger { color: var(--danger); font-weight: 500; }
+.kpi-note.ok { color: var(--ok); font-weight: 500; }
+.section {
+  margin-bottom: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px 32px;
+  scroll-margin-top: 24px;
+}
+.section h2 {
+  font: 700 20px/1.2 var(--fd);
+  margin-bottom: 4px;
+}
+.section .section-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+.prose {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+.prose strong { color: var(--text); }
+.what-means {
+  margin: 16px 0;
+  padding: 14px 18px;
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.what-means strong { color: var(--text); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+thead { background: var(--panel); }
+th {
+  padding: 10px 12px;
+  text-align: left;
+  font: 600 10px/1 var(--fm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td strong { color: var(--text); }
+tr.row-danger { background: var(--danger-bg); }
+tr.row-warn { background: var(--warn-bg); }
+tr.row-ok { background: var(--ok-bg); }
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font: 600 10px/1 var(--fm);
+  text-transform: uppercase;
+}
+.badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+.badge-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+.badge-info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+.timeline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.timeline-step {
+  flex: 1;
+  min-width: 140px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+.timeline-step.active { border-color: var(--accent); background: var(--accent-glow); }
+.timeline-step .mo { font: 600 11px/1 var(--fm); color: var(--accent-deep); text-transform: uppercase; }
+.timeline-step .lbl { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 200px;
+  margin: 24px 0 8px;
+  padding: 0 4px;
+}
+.chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 48px; }
+.chart-bar {
+  width: 100%;
+  max-width: 56px;
+  border-radius: 6px 6px 0 0;
+  background: var(--accent);
+  min-height: 4px;
+}
+.chart-bar.danger { background: var(--danger); }
+.chart-bar.warn { background: var(--warn); }
+.chart-bar.ok { background: var(--ok); }
+.chart-bar.with-inj { background: var(--info); opacity: 0.85; }
+.chart-label { font: 500 9px/1 var(--fm); color: var(--text-muted); margin-top: 8px; text-align: center; }
+.chart-val { font: 600 10px/1 var(--fm); color: var(--text-secondary); margin-bottom: 4px; }
+.floor-line {
+  position: relative;
+  border-top: 2px dashed var(--danger);
+  margin-top: -2px;
+  height: 0;
+}
+.use-funds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.fund-block {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.fund-block.primary { background: var(--accent-glow); border-color: var(--accent-border); }
+.fund-amt { font: 700 24px/1 var(--fd); color: var(--accent-deep); }
+footer.report-footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .nav { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  .main { padding: 0 20px 40px; }
+}
+
+  :root {
+    --fd: 'Geist', system-ui, sans-serif;
+    --fm: 'Geist Mono', ui-monospace, monospace;
+    --accent: #7A1218;
+    --accent-deep: #5C0E12;
+    --accent-glow: rgba(122, 18, 24, 0.06);
+    --accent-border: rgba(122, 18, 24, 0.18);
+    --gold: #B97727;
+  }
+  .brand-mark { font: 600 11px/1 var(--fm); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .delta-pos { color: #1B7A4E; font-weight: 600; }
+  .delta-neg { color: #B42318; font-weight: 600; }
+  .delta-flat { color: var(--text-muted, #8a8478); }
+  .quick-hit {
+    background: linear-gradient(180deg, rgba(122,18,24,.04), #fff);
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 0 0 22px;
+  }
+  .quick-hit h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .qh-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .qh-card {
+    background: #fff;
+    border: 1px solid var(--border, #e8e4dc);
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .qh-label { font: 600 11px/1.3 var(--fm); letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted, #8a8478); }
+  .qh-value { font: 700 20px/1.2 var(--fd); color: var(--text, #1a1814); }
+  .qh-mom { font: 600 13px/1.3 var(--fm); margin-top: 2px; }
+  .qh-note { font: 500 11px/1.35 var(--fm); color: var(--text-muted, #8a8478); margin-top: 2px; }
+  .quick-hit .note { margin-top: 12px; font: 500 12px/1.4 var(--fm); color: var(--text-muted, #8a8478); }
+  .exec { background: #fff; border: 1px solid var(--border, #e8e4dc); border-left: 4px solid var(--accent); border-radius: 12px; padding: 20px 22px; margin: 18px 0 24px; }
+  .exec h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+  .exec p { font-size: 15px; line-height: 1.75; color: var(--text-secondary, #3d3a34); margin: 0 0 14px; }
+  .exec p:last-child { margin-bottom: 0; }
+  .chart-box { height: 320px; position: relative; margin: 12px 0 20px; background: #fff; border: 1px solid var(--border,#e8e4dc); border-radius: 12px; padding: 12px; }
+  .chart-box.tall { height: 380px; }
+  .health-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 12px 0 8px; }
+  .health-card { background: #fff; border: 1px solid var(--border,#e8e4dc); border-radius: 12px; padding: 14px 16px; }
+  .health-card h3 { font-size: 13px; margin: 0 0 8px; color: var(--text); }
+  .health-card ul { margin: 0; padding-left: 1.1rem; }
+  .health-card li { font-size: 13px; line-height: 1.55; color: var(--text-secondary); margin: 4px 0; }
+  .is-table { font-size: 12px; }
+  .fc-note { font-size: 13px; color: var(--text-secondary); margin: 8px 0 14px; line-height: 1.6; }
+  .disclaimer { background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 4px solid var(--warn); border-radius: 12px; padding: 16px 20px; margin: 0 0 22px; }
+  .disclaimer h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--warn); margin: 0 0 10px; }
+  .disclaimer ol { margin: 0 0 8px 1.1rem; padding: 0; }
+  .disclaimer li { font-size: 13px; line-height: 1.6; color: var(--text-secondary); margin: 6px 0; }
+  @media (max-width: 900px) {
+    .qh-grid, .health-grid { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav class="nav"><div class="brand-mark">SuperCat · FP&amp;A</div><div class="nav-title">October 2026 Close</div><a href="#quick-hit">Quick Hit</a><a href="#migration">Migration</a><a href="#summary">Exec Summary</a><a href="#performance">vs Forecast</a><a href="#kpis">Key Metrics</a><a href="#health">Health</a><a href="#changed">What Changed</a><a href="#pnl-snap">P&amp;L</a><a href="#cash">Cash</a><a href="#forecast">Forecast</a><a href="#scenario">New-logo scenario</a><a href="#risks">Risks</a><a href="#hl-pnl">Close block</a></nav>
+    <div class="main">
+      <header class="header"><h1>Financial Report — October 2026</h1><p class="meta">Executive Committee · QuickBooks P&amp;L (18) accrual · Balance Sheet (5) · Master Forecast (post-close, no new logos) · As-of 2026-11-06</p><div class="accent-bar"></div></header>
+      <section class="section" id="quick-hit"><div class="quick-hit"><h2>October 2026 — Quick Hit</h2><p class="note" style="margin:0 0 12px">MoM only · green = favorable · red = deficit · vs forecast lives in tables below · cost lines invert (a decline is green)</p><div class="qh-grid"><div class="qh-card"><div class="qh-label">💰 Revenue</div><div class="qh-value">$173.9K</div><div class="qh-mom"><span class="delta-pos">+15.0% MoM</span></div></div><div class="qh-card"><div class="qh-label">🔁 Subscriptions / MRR</div><div class="qh-value">$172.4K</div><div class="qh-mom"><span class="delta-pos">+16.3% MoM</span></div></div><div class="qh-card"><div class="qh-label">🛠️ Professional Services</div><div class="qh-value">$1.4K</div><div class="qh-mom"><span class="delta-neg">−50.8% MoM</span></div></div><div class="qh-card"><div class="qh-label">📦 COGS</div><div class="qh-value">$13.9K</div><div class="qh-mom"><span class="delta-neg">+5.3% MoM</span></div><div class="qh-note">8.0% of rev</div></div><div class="qh-card"><div class="qh-label">📈 Gross Profit</div><div class="qh-value">$160.0K</div><div class="qh-mom"><span class="delta-pos">+15.9% MoM</span></div><div class="qh-note">GM 92.0% (+0.7 pp)</div></div><div class="qh-card"><div class="qh-label">🏢 OpEx</div><div class="qh-value">$110.1K</div><div class="qh-mom"><span class="delta-neg">+1.4% MoM</span></div></div><div class="qh-card"><div class="qh-label">⚙️ Operating Profit</div><div class="qh-value">$49.8K</div><div class="qh-mom"><span class="delta-pos">+69.4% MoM</span></div></div><div class="qh-card"><div class="qh-label">💸 Interest</div><div class="qh-value">$23.4K</div><div class="qh-mom"><span class="delta-neg">+4.2% MoM</span></div></div><div class="qh-card"><div class="qh-label">🧾 Net Income</div><div class="qh-value">$26.4K</div><div class="qh-mom"><span class="delta-pos">+279.3% MoM</span></div></div><div class="qh-card"><div class="qh-label">💵 Cash</div><div class="qh-value">$146.4K</div><div class="qh-mom"><span class="delta-pos">+10.4% MoM</span></div></div><div class="qh-card"><div class="qh-label">🏦 Full Debt Service</div><div class="qh-value">~$41.4K</div><div class="qh-mom"><span class="delta-flat">flat</span></div><div class="qh-note">int + principal</div></div><div class="qh-card"><div class="qh-label">📉 Δ Cash (bank)</div><div class="qh-value"><span class="delta-pos">+$13,850</span></div><div class="qh-mom"><span class="delta-pos">vs +$3,468 in Sep</span></div><div class="qh-note">a $10,382 swing</div></div></div><p class="note">As reported — QuickBooks P&amp;L (18). September as reported.</p></div><div class="chart-box"><canvas id="pnlTrendChart"></canvas></div><div class="chart-box"><canvas id="revCompareChart"></canvas></div></section><section class="section" id="migration"><div class="disclaimer"><h2>Pricing migration — the lift in MRR</h2><p style="font-size:13px;color:var(--text-secondary);line-height:1.6"><strong>Pricing migration, 1 October.</strong> 67 accounts moved to the new tiers (34 on T1, 6 on T2, 27 on T3). 37 accounts stayed on legacy pricing: 20 paused and 17 deferred. Subscription revenue rose <strong>+$24,150 (+16.3%)</strong> to <strong>$172,429</strong>. Legacy iPad and Online fell $78.9K while the new tiers rose $97.9K (T1 +$24.6K, T2 +$9.7K, T3 +$63.6K) and Additional Users rose $5.1K. This is a one-time step up: October's run-rate annualises to about <strong>$2,069,148</strong>, against <strong>$1,877,457</strong> on the six-month average. The paused accounts remain on legacy pricing — September's estimate put the paused accounts at about <strong>$3.9K a month</strong> of upside if they migrate (September estimate, not refreshed).<br><br><strong>JC USA is now Heritage Furniture Corporation.</strong> It has an annual expansion of $2,295 a month, billed half in October ($13,770 received in October) and half in December.</p></div></section><section class="section" id="summary"><div class="exec"><h2>Executive Summary</h2><p>October was a <strong>migration-lift month: revenue up, profit up sharply, and cash up</strong>. Total revenue came in at <strong>$173,879</strong> (<strong>+$22,650 / +15.0% MoM</strong> off September's $151,229; <strong>+$4,401 / +2.6%</strong> vs the $169,478 forecast). Subscriptions (<strong>$172,429</strong>) were +16.3% MoM and +2.3% vs forecast as accounts moved to the new tiers on 1 October; professional services (<strong>$1,450</strong>) were −50.8% MoM and +$600 vs forecast on Implementation work ($600).</p><p><strong>COGS</strong> came in at <strong>$13,928</strong> — +5.3% MoM and +$251 over forecast — on hosting and support software. Gross margin rose to <strong>92.0%</strong> (+0.7 pp MoM).</p><p><strong>OpEx</strong> came in at <strong>$110,119</strong> (<strong>+1.4% MoM, +$11,072 over the $99,047 forecast</strong>). Marketing Consulting ran +$2,310 over forecast (approved spend; the budget moves to $8,500 a month from November). Contract Admin Services ran +$1,700 at its $34,999 run-rate. Show/Conference was +$1,445 (market expenses). Sales software was +$1,381 on HubSpot, to be amortised from November. Employee benefits and withholding moved because the forecast assumed a larger benefits headcount; the forecast is now about $1,000 a month. Engineering Consulting was $1,040 under forecast and $1,614 below September because the QA contractor was not used in October. Interest was +$2,014 over forecast: debt service is fixed at $41,442 a month, so only the split between interest and principal moved.</p><p>Net effect: <strong>operating profit</strong> was <strong>$49,832</strong> (+69.4% MoM) and <strong>net income</strong> <strong>$26,438</strong> (+279.3% MoM) — $8,935 below the $35,374 forecast: revenue +$4,401, COGS −$251, OpEx −$11,072 and interest −$2,014.</p><p><strong>Cash</strong> — bank cash rose <strong>$132,571 → $146,421 (+$13,850)</strong> against a forecast of <strong>+$7,737</strong>, a <strong>$6,113 beat</strong>: collections were $5,506 over forecast, the Amex autopay was $27,991 against $30,700 (−$2,709 of points credits), and other payment timing was −$2,102. $16,617 of customer invoices were open at October 31 across 11 clients. Cash/MRR moved <strong>0.89× → 0.85×</strong> because MRR stepped up.</p><p><strong>Forward look (single-track forecast, no new logos — worst case):</strong> the Master Forecast was rebuilt from actual October. It projects net income of about <strong>$31–33K a month</strong> and cash of <strong>$150,530 at the end of November and $186,883 by December</strong>. December cash is $11,234 below the $198,117 in September's report; the bridge is in the Forecast section.</p><p><strong>Headline:</strong> the pricing migration lifted subscription revenue 16% in one month and cash rose by $13.9K; OpEx ran $11.1K over forecast, mainly approved consulting, HubSpot and run-rate lines.</p></div></section><section class="section" id="performance"><h2>Performance vs Forecast</h2><p class="section-sub">Columns: prior month → current month → forecast frozen at the September close · MoM % · vs Forecast %</p><div class="what-means"><strong>Forecast read:</strong> Revenue beat the forecast by $4,401 (+2.6%), but OpEx ran $11,072 over (+11.2%) and interest $2,014 over, so net income finished $8,935 under the forecast.</div><div class="chart-box"><canvas id="forecastCompareChart"></canvas></div><div style="overflow-x:auto"><table><thead><tr><th>Metric</th><th class="num">Sep Actual</th><th class="num">Oct Actual</th><th class="num">Oct Forecast</th><th class="num">MoM %</th><th class="num">vs Forecast %</th></tr></thead><tbody><tr><td><strong>Total revenue</strong></td><td class="num">$151,229</td><td class="num"><strong>$173,879</strong></td><td class="num">$169,478</td><td class="num"><span class="delta-pos">+15.0%</span></td><td class="num"><span class="delta-pos">+2.6%</span></td></tr><tr><td><strong>Subscription / MRR</strong></td><td class="num">$148,279</td><td class="num"><strong>$172,429</strong></td><td class="num">$168,628</td><td class="num"><span class="delta-pos">+16.3%</span></td><td class="num"><span class="delta-pos">+2.3%</span></td></tr><tr><td>Professional services</td><td class="num">$2,950</td><td class="num">$1,450</td><td class="num">$850</td><td class="num"><span class="delta-neg">−50.8%</span></td><td class="num"><span class="delta-pos">+70.6%</span></td></tr><tr><td>COGS</td><td class="num">$13,228</td><td class="num">$13,928</td><td class="num">$13,677</td><td class="num"><span class="delta-neg">+5.3%</span></td><td class="num"><span class="delta-neg">+1.8%</span></td></tr><tr><td>Gross profit</td><td class="num">$138,000</td><td class="num">$159,951</td><td class="num">$155,801</td><td class="num"><span class="delta-pos">+15.9%</span></td><td class="num"><span class="delta-pos">+2.7%</span></td></tr><tr><td>Gross margin</td><td class="num">91.3%</td><td class="num"><strong>92.0%</strong></td><td class="num">91.9%</td><td class="num"><span class="delta-pos">+0.7 pp</span></td><td class="num"><span class="delta-pos">+0.1 pp</span></td></tr><tr><td>Total expenses (OpEx)</td><td class="num">$108,590</td><td class="num">$110,119</td><td class="num">$99,047</td><td class="num"><span class="delta-neg">+1.4%</span></td><td class="num"><span class="delta-neg">+11.2%</span></td></tr><tr><td><strong>Operating profit</strong></td><td class="num">$29,410</td><td class="num"><strong>$49,832</strong></td><td class="num">$56,754</td><td class="num"><span class="delta-pos">+69.4%</span></td><td class="num"><span class="delta-neg">−12.2%</span></td></tr><tr><td>Interest</td><td class="num">$22,441</td><td class="num">$23,394</td><td class="num">$21,380</td><td class="num"><span class="delta-neg">+4.2%</span></td><td class="num"><span class="delta-neg">+9.4%</span></td></tr><tr><td><strong>Net income</strong></td><td class="num">$6,969</td><td class="num"><strong>$26,438</strong></td><td class="num">$35,374</td><td class="num"><span class="delta-pos">+279.3%</span></td><td class="num"><span class="delta-neg">−25.3%</span></td></tr><tr><td><strong>Cash (close)</strong></td><td class="num">$132,571</td><td class="num"><strong>$146,421</strong></td><td class="num">$140,308</td><td class="num"><span class="delta-pos">+10.4%</span></td><td class="num"><span class="delta-pos">+4.4%</span></td></tr></tbody></table></div><p class="section-sub" style="margin-top:20px">OpEx by function (vs forecast)</p><div style="overflow-x:auto"><table><thead><tr><th>Function</th><th class="num">Oct Actual</th><th class="num">Oct Forecast</th><th class="num">vs Forecast %</th></tr></thead><tbody><tr><td>Engineering</td><td class="num">$25,328</td><td class="num">$24,997</td><td class="num"><span class="delta-neg">+1.3%</span></td></tr><tr><td>Sales (incl. Marketing Consulting)</td><td class="num">$41,876</td><td class="num">$35,109</td><td class="num"><span class="delta-neg">+19.3%</span></td></tr><tr><td>Admin (incl. benefits and legal)</td><td class="num">$42,915</td><td class="num">$38,942</td><td class="num"><span class="delta-neg">+10.2%</span></td></tr><tr><td><strong>Total OpEx</strong></td><td class="num"><strong>$110,119</strong></td><td class="num"><strong>$99,047</strong></td><td class="num"><span class="delta-neg">+11.2%</span></td></tr></tbody></table></div></section><section class="section" id="kpis"><h2>Key Metrics</h2><p class="section-sub">Prior → current → forecast with % deltas</p><div style="overflow-x:auto"><table><thead><tr><th>Metric</th><th class="num">Sep Actual</th><th class="num">Oct Actual</th><th class="num">Oct Forecast</th><th class="num">MoM %</th><th class="num">vs Forecast %</th></tr></thead><tbody><tr><td>Total revenue</td><td class="num">$151,229</td><td class="num">$173,879</td><td class="num">$169,478</td><td class="num"><span class="delta-pos">+15.0%</span></td><td class="num"><span class="delta-pos">+2.6%</span></td></tr><tr><td>Subscription / MRR</td><td class="num">$148,279</td><td class="num">$172,429</td><td class="num">$168,628</td><td class="num"><span class="delta-pos">+16.3%</span></td><td class="num"><span class="delta-pos">+2.3%</span></td></tr><tr><td>ARR (trailing 6-mo avg)</td><td class="num">$1,831,502</td><td class="num">$1,877,457</td><td class="num">—</td><td class="num"><span class="delta-pos">+2.5%</span></td><td class="num">—</td></tr><tr><td>MRR run-rate (October × 12)</td><td class="num">—</td><td class="num">$2,069,148</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr><tr><td>Gross margin</td><td class="num">91.3%</td><td class="num">92.0%</td><td class="num">91.9%</td><td class="num"><span class="delta-pos">+0.7 pp</span></td><td class="num"><span class="delta-pos">+0.1 pp</span></td></tr><tr><td>Operating profit</td><td class="num">$29,410</td><td class="num">$49,832</td><td class="num">$56,754</td><td class="num"><span class="delta-pos">+69.4%</span></td><td class="num"><span class="delta-neg">−12.2%</span></td></tr><tr><td>Net income</td><td class="num">$6,969</td><td class="num">$26,438</td><td class="num">$35,374</td><td class="num"><span class="delta-pos">+279.3%</span></td><td class="num"><span class="delta-neg">−25.3%</span></td></tr><tr><td>Cash (close)</td><td class="num">$132,571</td><td class="num">$146,421</td><td class="num">$140,308</td><td class="num"><span class="delta-pos">+10.4%</span></td><td class="num"><span class="delta-pos">+4.4%</span></td></tr><tr><td>Full debt service</td><td class="num">$41,442</td><td class="num">$41,442</td><td class="num">—</td><td class="num"><span class="delta-flat">flat</span></td><td class="num">—</td></tr><tr><td>Δ Cash (bank)</td><td class="num">+$3,468</td><td class="num">+$13,850</td><td class="num">+$7,737</td><td class="num">$10,382 swing</td><td class="num">+$6,113</td></tr></tbody></table></div><p class="fc-note">Cash / MRR: Sep <strong>0.89×</strong> → Oct <strong>0.85×</strong>. ARR is the trailing six-month average of subscription revenue × 12.</p></section><section class="section" id="health"><h2>Financial Health Summary</h2><p class="section-sub"></p><div class="health-grid"><div class="health-card"><h3>Strengths</h3><ul><li>Subscription revenue +16.3% MoM to $172,429 on the pricing migration.</li><li>Gross margin 92.0% (+0.7 pp MoM).</li><li>Net income $26,438 — 3.8× September's $6,969.</li><li>Cash up $13,850 to $146,421; bank change +$13,850 against a +$7,737 forecast.</li><li>Interest and principal are fixed ($41,442 a month) — no surprises in debt service.</li></ul></div><div class="health-card"><h3>Needs your attention</h3><ul><li>$16,617 of customer invoices open across 11 clients (largest: Groupe Courchesne $3,190, Alden Parkes $2,830, Crystorama $2,540 — cancelled).</li><li>OpEx is $11,072 over forecast (+11.2%); consulting, HubSpot and run-rate lines drive it.</li><li>Net income is $8,935 under the forecast; interest $2,014 over.</li><li>Cash/MRR 0.85× — thin against $41.4K of monthly debt service.</li></ul></div><div class="health-card"><h3>Recommend</h3><ul><li>Chase the open balances; decide on the Crystorama write-off.</li><li>Hold Marketing Consulting at the approved $8,500 a month from November.</li><li>Manage to the no-new-logo worst case; use the scenario below to size the signing target.</li></ul></div></div></section><section class="section" id="changed"><h2>What Changed · Why</h2><p class="section-sub">Month on month</p><div style="overflow-x:auto"><table><thead><tr><th>Driver</th><th class="num">Sep</th><th class="num">Oct</th><th class="num">Δ $</th><th class="num">Δ %</th><th class="num">Notes</th></tr></thead><tbody><tr><td><strong>Total revenue</strong></td><td class="num">$151,229</td><td class="num">$173,879</td><td class="num">+$22,650</td><td class="num"><span class="delta-pos">+15.0%</span></td><td class="num">Pricing migration on 1 Oct; +2.6% vs forecast</td></tr><tr><td>Subscription MRR</td><td class="num">$148,279</td><td class="num">$172,429</td><td class="num">+$24,150</td><td class="num"><span class="delta-pos">+16.3%</span></td><td class="num">Legacy iPad and Online −$78.9K; new tiers +$97.9K and Additional Users +$5.1K</td></tr><tr><td>Professional services</td><td class="num">$2,950</td><td class="num">$1,450</td><td class="num">−$1,500</td><td class="num"><span class="delta-neg">−50.8%</span></td><td class="num">Implementation $600 (Sep $2,100); recurring $850 unchanged</td></tr><tr><td>COGS</td><td class="num">$13,228</td><td class="num">$13,928</td><td class="num">+$700</td><td class="num"><span class="delta-neg">+5.3%</span></td><td class="num">Hosting +$0.4K, support software +$0.4K</td></tr><tr><td>OpEx</td><td class="num">$108,590</td><td class="num">$110,119</td><td class="num">+$1,529</td><td class="num"><span class="delta-neg">+1.4%</span></td><td class="num">HubSpot-driven sales software +$4.3K; offsets in consulting and payroll</td></tr><tr><td>Operating profit</td><td class="num">$29,410</td><td class="num">$49,832</td><td class="num">+$20,422</td><td class="num"><span class="delta-pos">+69.4%</span></td><td class="num">Migration lift flows through</td></tr><tr><td>Net income</td><td class="num">$6,969</td><td class="num">$26,438</td><td class="num">+$19,469</td><td class="num"><span class="delta-pos">+279.3%</span></td><td class="num">Forecast was $35,374</td></tr><tr><td>Cash</td><td class="num">$132,571</td><td class="num">$146,421</td><td class="num">+$13,850</td><td class="num"><span class="delta-pos">+10.4%</span></td><td class="num">Bank-to-bank; forecast was +$7,737</td></tr><tr><td>Full debt service</td><td class="num">~$41,442</td><td class="num">~$41,442</td><td class="num">flat</td><td class="num">—</td><td class="num">Int $23,394 + prin $18,048</td></tr></tbody></table></div><p class="section-sub" style="margin-top:20px">Expenses that went UP vs September (14 lines, +$7,718)</p><div style="overflow-x:auto"><table><thead><tr><th>Line</th><th class="num">Sep</th><th class="num">Oct</th><th class="num">Δ $</th><th class="num">Why</th></tr></thead><tbody><tr><td>Sales Computer & Software Expense (60020)</td><td class="num">$4,623</td><td class="num">$8,908</td><td class="num">+$4,285</td><td class="num">HubSpot: the Q3 amortisation ($1,318) plus a ~$3,953 bill booked in October, to be amortised from November; card tools $3,637</td></tr><tr><td>Interest Expense (71003)</td><td class="num">$22,441</td><td class="num">$23,394</td><td class="num">+$953</td><td class="num">Debt service is fixed at $41,442 a month; only the split between interest and principal moved</td></tr><tr><td>Data & Web Hosting Services (52020)</td><td class="num">$6,495</td><td class="num">$6,909</td><td class="num">+$414</td><td class="num">AWS +$510 (10/31 charge $6,088 vs $5,577); Fastly −$97</td></tr><tr><td>Support Computer & Software Expense (53010)</td><td class="num">$1,061</td><td class="num">$1,417</td><td class="num">+$356</td><td class="num">Six Cursor usage charges ($1,402) against four in September</td></tr><tr><td>Show/Conference Expense (60070)</td><td class="num">$3,122</td><td class="num">$3,445</td><td class="num">+$323</td><td class="num">Market expenses</td></tr><tr><td>Admin Payroll Expense (62040)</td><td class="num">$97</td><td class="num">$364</td><td class="num">+$267</td><td class="num">Vestwell charge of $266.66 paid 10/28</td></tr><tr><td>Advertising and Promotion (60090)</td><td class="num">$1,261</td><td class="num">$1,525</td><td class="num">+$265</td><td class="num">LinkedIn five charges ($1,267) plus Facebook $258</td></tr><tr><td>Engineering Computer & Software Expenses (61030)</td><td class="num">$4,543</td><td class="num">$4,767</td><td class="num">+$224</td><td class="num">In line with September (+5%)</td></tr><tr><td>Merchant Acct (cred card) Fees (62150)</td><td class="num">$2,553</td><td class="num">$2,724</td><td class="num">+$171</td><td class="num">In line with September (+7%)</td></tr><tr><td>Office Supplies (62170)</td><td class="num">$184</td><td class="num">$337</td><td class="num">+$154</td><td class="num">Half Time purchases ($271) plus small items</td></tr><tr><td>Employee Withholdings (62045)</td><td class="num">−$133</td><td class="num">$0</td><td class="num">+$133</td><td class="num">Mirrors the benefits line; forecast assumed a larger benefits headcount</td></tr><tr><td>401K Employer Match/Profit Sharing (62012)</td><td class="num">$244</td><td class="num">$358</td><td class="num">+$114</td><td class="num">—</td></tr><tr><td>Bank Service/Xfer Charges (62060)</td><td class="num">$141</td><td class="num">$200</td><td class="num">+$59</td><td class="num">Real-time payment receipt fees; immaterial</td></tr><tr><td>401K Insurance - Employee Benefits (62013)</td><td class="num">$988</td><td class="num">$988</td><td class="num">+$0</td><td class="num">Flat</td></tr></tbody></table></div><p class="section-sub" style="margin-top:20px">Expenses that went DOWN vs September (8 lines, −$4,536)</p><div style="overflow-x:auto"><table><thead><tr><th>Line</th><th class="num">Sep</th><th class="num">Oct</th><th class="num">Δ $</th><th class="num">Why</th></tr></thead><tbody><tr><td>Engineering Consulting Expense (61010)</td><td class="num">$9,674</td><td class="num">$8,060</td><td class="num">−$1,614</td><td class="num">QA contractor was not used in October</td></tr><tr><td>Marketing Consulting Expense (60080)</td><td class="num">$9,830</td><td class="num">$8,310</td><td class="num">−$1,520</td><td class="num">Lower than September; approved spend, budget moves to $8,500 a month from November</td></tr><tr><td>Sales Payroll Expense (60050)</td><td class="num">$20,633</td><td class="num">$19,687</td><td class="num">−$946</td><td class="num">—</td></tr><tr><td>Travel Expense (Sep incl. 62030 Admin Meals $153.93) (62230)</td><td class="num">$214</td><td class="num">$60</td><td class="num">−$154</td><td class="num">—</td></tr><tr><td>Accounting Fees (62020)</td><td class="num">$392</td><td class="num">$252</td><td class="num">−$140</td><td class="num">—</td></tr><tr><td>Computer/Acctg Software Expenses (62075)</td><td class="num">$2,630</td><td class="num">$2,537</td><td class="num">−$92</td><td class="num">—</td></tr><tr><td>Software as Service Tools (52030)</td><td class="num">$910</td><td class="num">$856</td><td class="num">−$53</td><td class="num">—</td></tr><tr><td>Computer & Internet Expenses (52010)</td><td class="num">$612</td><td class="num">$595</td><td class="num">−$17</td><td class="num">—</td></tr></tbody></table></div><div class="what-means"><strong>Why:</strong> (1) Revenue rose on the 1 October pricing migration. (2) COGS and OpEx were broadly flat to September; the only large increase is sales software (HubSpot, to be amortised from November). (3) Operating profit and net income rose on the revenue lift. (4) Cash rose $13.8K, ahead of the $7.7K forecast on collections and Amex points credits.</div></section><section class="section" id="pnl-snap"><h2>P&amp;L Snapshot</h2><p class="section-sub">Revenue detail · prior → current → forecast · % deltas</p><div style="overflow-x:auto"><table><thead><tr><th>Metric</th><th class="num">Sep Actual</th><th class="num">Oct Actual</th><th class="num">Oct Forecast</th><th class="num">MoM %</th><th class="num">vs Forecast %</th></tr></thead><tbody><tr><td>eCat (iPad)</td><td class="num">$82,650</td><td class="num">$32,531</td><td class="num">$19,192</td><td class="num"><span class="delta-neg">−60.6%</span></td><td class="num"><span class="delta-pos">+69.5%</span></td></tr><tr><td>eCat Online</td><td class="num">$36,754</td><td class="num">$7,949</td><td class="num">$19,482</td><td class="num"><span class="delta-neg">−78.4%</span></td><td class="num"><span class="delta-neg">−59.2%</span></td></tr><tr><td>Other subs (T1/T2/T3/Users)</td><td class="num">$28,875</td><td class="num">$131,949</td><td class="num">$129,954</td><td class="num"><span class="delta-pos">+357.0%</span></td><td class="num"><span class="delta-pos">+1.5%</span></td></tr><tr><td><strong>Total subscriptions</strong></td><td class="num">$148,279</td><td class="num"><strong>$172,429</strong></td><td class="num">$168,628</td><td class="num"><span class="delta-pos">+16.3%</span></td><td class="num"><span class="delta-pos">+2.3%</span></td></tr><tr><td>Professional services</td><td class="num">$2,950</td><td class="num">$1,450</td><td class="num">$850</td><td class="num"><span class="delta-neg">−50.8%</span></td><td class="num"><span class="delta-pos">+70.6%</span></td></tr><tr><td><strong>Total revenue</strong></td><td class="num">$151,229</td><td class="num"><strong>$173,879</strong></td><td class="num">$169,478</td><td class="num"><span class="delta-pos">+15.0%</span></td><td class="num"><span class="delta-pos">+2.6%</span></td></tr><tr><td>COGS</td><td class="num">$13,228</td><td class="num">$13,928</td><td class="num">$13,677</td><td class="num"><span class="delta-neg">+5.3%</span></td><td class="num"><span class="delta-neg">+1.8%</span></td></tr><tr><td><strong>Gross profit</strong></td><td class="num">$138,000</td><td class="num"><strong>$159,951</strong></td><td class="num">$155,801</td><td class="num"><span class="delta-pos">+15.9%</span></td><td class="num"><span class="delta-pos">+2.7%</span></td></tr><tr><td><strong>Total OpEx</strong></td><td class="num">$108,590</td><td class="num"><strong>$110,119</strong></td><td class="num">$99,047</td><td class="num"><span class="delta-neg">+1.4%</span></td><td class="num"><span class="delta-neg">+11.2%</span></td></tr><tr><td><strong>Operating profit</strong></td><td class="num">$29,410</td><td class="num"><strong>$49,832</strong></td><td class="num">$56,754</td><td class="num"><span class="delta-pos">+69.4%</span></td><td class="num"><span class="delta-neg">−12.2%</span></td></tr><tr><td>Interest</td><td class="num">$22,441</td><td class="num">$23,394</td><td class="num">$21,380</td><td class="num"><span class="delta-neg">+4.2%</span></td><td class="num"><span class="delta-neg">+9.4%</span></td></tr><tr><td><strong>Net income</strong></td><td class="num">$6,969</td><td class="num"><strong>$26,438</strong></td><td class="num">$35,374</td><td class="num"><span class="delta-pos">+279.3%</span></td><td class="num"><span class="delta-neg">−25.3%</span></td></tr></tbody></table></div><p class="fc-note"><em>Legacy iPad and Online fell as accounts moved to the new tiers — compare at Total subscriptions.</em></p></section><section class="section" id="cash"><h2>Cash bridge — October 2026</h2><p class="section-sub"></p><div class="chart-box"><canvas id="cashBridgeChart"></canvas></div><div style="overflow-x:auto"><table><thead><tr><th>Item</th><th class="num">Sep</th><th class="num">Oct</th><th class="num">Δ</th><th class="num">Note</th></tr></thead><tbody><tr><td>Bank close</td><td class="num">$132,571</td><td class="num"><strong>$146,421</strong></td><td class="num">+$13,850</td><td class="num">Ties to QuickBooks; Fathom export to follow</td></tr><tr><td>Net income (accrual)</td><td class="num">$6,969</td><td class="num">$26,438</td><td class="num">+$19,469</td><td class="num">P&amp;L</td></tr><tr><td>Full debt service</td><td class="num">~$41,442</td><td class="num">~$41,442</td><td class="num">flat</td><td class="num">Int $23,394 + prin $18,048</td></tr><tr><td>Deferred revenue</td><td class="num">$88,238</td><td class="num">$75,674</td><td class="num">−$12,564</td><td class="num">Balance sheet; annual prepayments recognised in revenue, net of the Heritage prepayment</td></tr><tr><td>Card and payables (combined)</td><td class="num">$69,894</td><td class="num">$86,052</td><td class="num">+$16,158</td><td class="num">Amex autopay $27,991 paid 10/17; statement due 11/17 is $42,002</td></tr><tr><td>Accounts receivable</td><td class="num">$8,172</td><td class="num">$13,552</td><td class="num">+$5,380</td><td class="num">Invoices still open at 10/31 — see below</td></tr><tr><td>Deposits in transit (undeposited funds)</td><td class="num">$5,082</td><td class="num">−$899</td><td class="num">−$5,981</td><td class="num">Balance sheet; EGLO payment sits here until applied</td></tr><tr><td>Cash / MRR</td><td class="num">0.89×</td><td class="num"><strong>0.85×</strong></td><td class="num">—</td><td class="num">Lower because MRR stepped up; cash itself rose 10%</td></tr><tr><td>Operating cash flow</td><td class="num">$22,469</td><td class="num">$31,898</td><td class="num">+$9,428</td><td class="num">Bank change + loan principal ($18,048)</td></tr></tbody></table></div><p class="section-sub" style="margin-top:20px">Open customer invoices at 10/31</p><div style="overflow-x:auto"><table><thead><tr><th>Client</th><th class="num">Open at 10/31</th><th class="num"></th><th class="num">Status</th></tr></thead><tbody><tr><td>Groupe Courchesne</td><td class="num">$3,190</td><td class="num"></td><td class="num">—</td></tr><tr><td>Alden Parkes, LLC</td><td class="num">$2,830</td><td class="num"></td><td class="num">—</td></tr><tr><td>Crystorama Inc</td><td class="num">$2,540</td><td class="num"></td><td class="num">Client has cancelled; unlikely to pay</td></tr><tr><td>Lib & Co</td><td class="num">$2,500</td><td class="num"></td><td class="num">—</td></tr><tr><td>America's Backyards & Outdoor Living</td><td class="num">$1,450</td><td class="num"></td><td class="num">—</td></tr><tr><td>Geo Contemporary</td><td class="num">$914</td><td class="num"></td><td class="num">—</td></tr><tr><td>EGLO Canada</td><td class="num">$899</td><td class="num"></td><td class="num">Paid into the bank 10/30–10/31; still open on the ledger</td></tr><tr><td>Kindel Furniture Co.</td><td class="num">$795</td><td class="num"></td><td class="num">—</td></tr><tr><td>DALS</td><td class="num">$749</td><td class="num"></td><td class="num">—</td></tr><tr><td>Silver One International, Inc.</td><td class="num">$749</td><td class="num"></td><td class="num">—</td></tr><tr><td>RENWIL, Inc.</td><td class="num">$0.20</td><td class="num"></td><td class="num">—</td></tr><tr><td><strong>Total</strong></td><td class="num"><strong>$16,617</strong></td><td class="num"></td><td class="num">Net receivables on the balance sheet: $13,552</td></tr></tbody></table></div></section><section class="section" id="forecast"><h2>Forward Projection — Master Forecast (no new logos — worst case)</h2><p class="section-sub">Single-track forecast, "New logos per month" = 0 · rebuilt from actual October</p><p class="fc-note"><strong>Rebuilt 2026-11-06 from actual October</strong> — opening cash ($146,421) and net income ($26,438) tie to this month's actuals. What changed: the forecast now carries October's migrated run-rate; Implementation is carried at $600 a month; Marketing Consulting is $8,500, Contract Labor $14,500 and Contract Admin $34,999 a month from November; a planned year-end payout (−$16,000) lands on December 20; Magic Lite &amp; NSL has cancelled and its $1,890 a month of revenue ends from November 2026 (no cash impact — paid in advance).</p><div class="chart-box"><canvas id="forecastCashChart"></canvas></div><div class="chart-box"><canvas id="forecastNiChart"></canvas></div><div style="overflow-x:auto"><table><thead><tr><th>Metric</th><th class="num">Oct (actual)</th><th class="num">Nov (fcst)</th><th class="num">Dec (fcst)</th><th class="num">Jan (fcst)</th></tr></thead><tbody><tr><td><strong>Net Income (CF)</strong></td><td class="num">$26,438</td><td class="num">$33,467</td><td class="num">$31,110</td><td class="num">$33,033</td></tr><tr><td><strong>Cash close</strong></td><td class="num">$146,421</td><td class="num">$150,530</td><td class="num">$186,883</td><td class="num">$273,900</td></tr><tr><td><strong>Free cash flow (after loan principal)</strong></td><td class="num">+$13,850</td><td class="num">+$4,109</td><td class="num">+$36,353</td><td class="num">+$87,017</td></tr></tbody></table></div><p class="fc-note"><strong>vs the September report's forecast:</strong> December cash is now $186,883 against $198,117 previously — −$11,234. Where it comes from:</p><div style="overflow-x:auto"><table><thead><tr><th>Step</th><th class="num">Dec-26 cash</th><th class="num">What it is</th></tr></thead><tbody><tr><td><strong>Forecast in the September report</strong></td><td class="num"><strong>$198,117</strong></td><td class="num"></td></tr><tr><td>October closed above forecast</td><td class="num">+$6,113</td><td class="num">Collections +$5,506; Amex autopay $2,709 lower (points credits); other payment timing −$2,102</td></tr><tr><td>Planned year-end payout (Dec 20)</td><td class="num">−$16,000</td><td class="num">New outflow, now in the forecast</td></tr><tr><td>Higher costs from November</td><td class="num">−$8,238</td><td class="num">Marketing Consulting $8,500 (+$2,500 a month), Contract Labor $14,500 (+$2,000), Contract Admin $34,999 (+$1,700); the card-paid share lands later through the Amex</td></tr><tr><td>Other forecast updates</td><td class="num">+$6,891</td><td class="num">October run-rate after the migration, Implementation at $600 a month, Amex payment timing (November statement $42,002), renewals</td></tr><tr><td><strong>Forecast today</strong></td><td class="num"><strong>$186,883</strong></td><td class="num"></td></tr></tbody></table></div><p class="fc-note">January's step up in cash comes from customer renewal payments landing that month; the forecast depends on those arriving on schedule and on collecting 90–95%% of invoices in the month they are billed. Heritage Furniture (formerly JC USA) pays the second half of its annual expansion in December.</p></section><section class="section" id="scenario"><h2>Scenario — One New Logo a Month (illustrative, not in the plan of record)</h2><p class="section-sub">From November, at the tier mix in the model</p><p class="fc-note">The plan of record assumes <strong>no new logos</strong>. This compares it with booking <strong>one new logo a month from November</strong> (14 by December 2027), at the new pricing mix — <strong>60%% T1 / 20%% T2 / 20%% T3</strong> at list price ($749 / $1,295 / $2,295), a blended <strong>$1,167 of MRR per logo</strong>. October is actual. No extra cost is assumed to serve a new logo — COGS and OpEx stay as in the plan, and there is no onboarding fee or commission — so each logo adds recurring revenue only.</p><div style="overflow-x:auto"><table><thead><tr><th>Metric</th><th class="num">Plan (0 logos)</th><th class="num">1 logo a month</th><th class="num">Difference</th></tr></thead><tbody><tr><td>Revenue / month — Dec-26</td><td class="num">$171,640</td><td class="num">$173,974</td><td class="num"><strong>+$2,335</strong></td></tr><tr><td>Revenue / month — Jun-27</td><td class="num">$172,421</td><td class="num">$181,760</td><td class="num"><strong>+$9,339</strong></td></tr><tr><td><strong>Revenue / month — Dec-27</strong></td><td class="num">$172,421</td><td class="num">$188,765</td><td class="num"><strong>+$16,344</strong></td></tr><tr><td>Net income / month — Dec-26</td><td class="num">$31,110</td><td class="num">$33,445</td><td class="num"><strong>+$2,335</strong></td></tr><tr><td>Net income / month — Jun-27</td><td class="num">$35,306</td><td class="num">$44,645</td><td class="num"><strong>+$9,339</strong></td></tr><tr><td><strong>Net income / month — Dec-27</strong></td><td class="num">$33,730</td><td class="num">$50,073</td><td class="num"><strong>+$16,344</strong></td></tr><tr><td>Cash close — Dec-26</td><td class="num">$186,883</td><td class="num">$190,172</td><td class="num"><strong>+$3,289</strong></td></tr><tr><td>Cash close — Jun-27</td><td class="num">$288,341</td><td class="num">$329,065</td><td class="num"><strong>+$40,724</strong></td></tr><tr><td><strong>Cash close — Dec-27</strong></td><td class="num">$365,086</td><td class="num">$484,725</td><td class="num"><strong>+$119,639</strong></td></tr><tr><td>Cumulative net income, Nov-26 to Dec-27</td><td class="num">$467,255</td><td class="num">$589,832</td><td class="num"><strong>+$122,577</strong></td></tr><tr><td>MRR added by Dec-27</td><td class="num">—</td><td class="num">+$16,344 (14 logos)</td><td class="num">—</td></tr></tbody></table></div><div class="what-means"><strong>Why it matters:</strong> each logo adds recurring revenue that stays, so by December 2027 monthly revenue is about $16,344 higher and cash about $119,639 higher, with $16,344 more MRR. The plan of record holds revenue flat, so it has no cushion against cancellations — Magic Lite &amp; NSL alone is $1,890 a month, roughly 1.6 new logos to replace. A T3 logo adds $2,295 of MRR against $749 for a T1, and the migrating cohort leans toward T3 (27 of 67 accounts), so $1,167 per logo is likely conservative.</div><p class="fc-note"><em>Illustrative only: no extra cost per logo is assumed, so the profit uplift is the full new MRR; cash follows the model's collection timing (one-month setup lag).</em></p></section><section class="section" id="risks"><h2>Risks &amp; Actions</h2><p class="section-sub"></p><div class="health-grid" style="grid-template-columns:1fr 1fr"><div class="health-card"><h3>Watchouts</h3><ul><li><strong>Collections:</strong> $16,617 open across 11 clients; Groupe Courchesne $3,190, Alden Parkes $2,830 and Crystorama $2,540 (cancelled) are the largest.</li><li><strong>Revenue base:</strong> the October migration is a one-time step; 37 accounts (20 paused, 17 deferred) are still on legacy pricing.</li><li><strong>Churn:</strong> Magic Lite &amp; NSL has cancelled — $1,890 a month of revenue ends from November 2026 (non-cash; paid in advance).</li><li>The worst-case (no-new-logo) scenario is the plan of record — no cushion if signings stay at zero.</li><li><strong>Cash/MRR 0.85×</strong> against $41.4K of monthly debt service.</li></ul></div><div class="health-card"><h3>Recommended actions</h3><ul><li>Chase the open balances this week; decide whether to write off Crystorama.</li><li>Keep Marketing Consulting at the approved $8,500 a month from November.</li><li>Watch the paused and deferred accounts for migration decisions (September estimate: ~$3.9K a month for the paused accounts).</li><li>Track the logo pipeline — the modelled recovery relies on renewal timing, not new bookings.</li><li>Confirm the December renewal payments are on schedule.</li></ul></div></div><p class="fc-note"><strong>Data gaps:</strong> Fathom financial results and forecast export to be tied out after the re-sync.  The paused-account upside is September's estimate.</p></section><section class="section" id="hl-pnl"><h2>High-Level P&amp;L &amp; Cash on Hand</h2><p class="section-sub">Locked close block · prior → current → forecast · % deltas</p><div style="overflow-x:auto"><table><thead><tr><th>Metric</th><th class="num">Sep Actual</th><th class="num">Oct Actual</th><th class="num">Oct Forecast</th><th class="num">MoM %</th><th class="num">vs Forecast %</th></tr></thead><tbody><tr><td><strong>Total revenue</strong></td><td class="num">$151,229</td><td class="num"><strong>$173,879</strong></td><td class="num">$169,478</td><td class="num"><span class="delta-pos">+15.0%</span></td><td class="num"><span class="delta-pos">+2.6%</span></td></tr><tr><td>Gross profit</td><td class="num">$138,000</td><td class="num">$159,951</td><td class="num">$155,801</td><td class="num"><span class="delta-pos">+15.9%</span></td><td class="num"><span class="delta-pos">+2.7%</span></td></tr><tr><td>Operating profit</td><td class="num">$29,410</td><td class="num">$49,832</td><td class="num">$56,754</td><td class="num"><span class="delta-pos">+69.4%</span></td><td class="num"><span class="delta-neg">−12.2%</span></td></tr><tr><td><strong>Net income</strong></td><td class="num">$6,969</td><td class="num"><strong>$26,438</strong></td><td class="num">$35,374</td><td class="num"><span class="delta-pos">+279.3%</span></td><td class="num"><span class="delta-neg">−25.3%</span></td></tr><tr><td><strong>Cash on hand</strong></td><td class="num">$132,571</td><td class="num"><strong>$146,421</strong></td><td class="num">$140,308</td><td class="num"><span class="delta-pos">+10.4%</span></td><td class="num"><span class="delta-pos">+4.4%</span></td></tr></tbody></table></div><footer style="margin-top:28px;padding-top:14px;border-top:1px solid #ddd;font-size:11px;color:#777">Sources: QuickBooks accrual P&amp;L (18) and Balance Sheet (5) as of 10/31/2026 · SuperCat Master Forecast (post-close) · Generated 2026-11-06</footer></section>
+    </div>
+  </div>
+  <script>
+const GOLD = '#B97727'; const ACCENT = '#7A1218'; const MUTED = '#8a8478'; const TEAL = '#5B8A7A';
+Chart.defaults.font.family = "'Geist', system-ui, sans-serif"; Chart.defaults.color = '#5c574e';
+const K = { y: { ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'K' } } };
+new Chart(document.getElementById('pnlTrendChart'), { type: 'bar', data: { labels: ['Revenue','OpEx','Op Profit','Net Income'], datasets: [
+ { label: 'Sep', data: [151228.67, 108590.29, 29410.2, 6969.35], backgroundColor: MUTED }, { label: 'Oct', data: [173879.02, 110119.09, 49832.21, 26438.19], backgroundColor: ACCENT }, { label: 'Oct Forecast', data: [169478.27, 99047.23, 56753.93, 35373.6], backgroundColor: GOLD } ] },
+ options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'P&L — prior → current → forecast' }, legend: { position: 'bottom' } }, scales: K } });
+new Chart(document.getElementById('revCompareChart'), { type: 'bar', data: { labels: ['Sep actual','Oct actual','Oct forecast'], datasets: [{ label: 'Revenue', data: [151228.67, 173879.02, 169478.27], backgroundColor: [MUTED, ACCENT, GOLD] }] },
+ options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Revenue — as reported' }, legend: { display: false } }, scales: K } });
+new Chart(document.getElementById('forecastCompareChart'), { type: 'bar', data: { labels: ['Revenue','Subscriptions','PS','OpEx','Op Profit','NI'], datasets: [
+ { label: 'Sep', data: [151228.67, 148278.67, 2950, 108590.29, 29410.2, 6969.35], backgroundColor: MUTED }, { label: 'Oct', data: [173879.02, 172429.02, 1450, 110119.09, 49832.21, 26438.19], backgroundColor: ACCENT }, { label: 'Oct Forecast', data: [169478.27, 168628.27, 850, 99047.23, 56753.93, 35373.6], backgroundColor: GOLD } ] },
+ options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Prior → current → forecast' }, legend: { position: 'bottom' } }, scales: K } });
+new Chart(document.getElementById('cashBridgeChart'), { type: 'bar', data: { labels: ['Δ Cash (bank)','NI (accrual)','Full debt service','Deferred rev Δ','AR Δ','Card + payables Δ'], datasets: [{ data: [13849.73, 26438.19, -41441.83, -12563.51, 5380.01, 16157.75], backgroundColor: ['#5B8A7A','#5B8A7A','#7A1218','#B97727','#5B8A7A','#B97727'] }] },
+ options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Cash bridge components (October)' }, legend: { display: false } }, scales: K } });
+new Chart(document.getElementById('forecastCashChart'), { type: 'line', data: { labels: ['Oct (actual)','Nov','Dec','Jan'], datasets: [{ label: 'Master Forecast — no new logos', data: [146420.7, 150530.01, 186883.37, 273899.95], borderColor: ACCENT, backgroundColor: 'rgba(122,18,24,.08)', fill: true, tension: 0.25 }] },
+ options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Closing cash — Oct actual, Nov–Jan forecast (no new logos)' }, legend: { position: 'bottom' } }, scales: K } });
+new Chart(document.getElementById('forecastNiChart'), { type: 'line', data: { labels: ['Oct (actual)','Nov','Dec','Jan'], datasets: [
+ { label: 'Net Income (CF)', data: [26438.19, 33466.66, 31109.95, 33033.19], borderColor: ACCENT, tension: 0.25 }, { label: 'Free cash flow (after loan principal)', data: [13849.73, 4109.31, 36353.36, 87016.58], borderColor: TEAL, tension: 0.25 } ] },
+ options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Net income (CF) & free cash flow — Oct–Jan' }, legend: { position: 'bottom' } }, scales: K } });
+</script>
+</body>
+</html>
