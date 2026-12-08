@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "months": [
     {
       "period": "2026-07",
@@ -34,7 +34,7 @@
       "label": "Nov 2026",
       "html": "months/2026-11/report.html",
       "notionUrl": "https://app.notion.com/p/42f231dbcd7081dba88ec73e0dd09586",
-      "publishedAt": "2026-12-07"
+      "publishedAt": "2026-12-08"
     }
   ]
 }
